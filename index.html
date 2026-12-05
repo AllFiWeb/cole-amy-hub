@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColeCarter & AmyCarter1 | Official IMVU Hub</title>
+  <style>
+    :root {
+      --cole-bg: #0b1016;
+      --cole-card: #121821;
+      --cole-box: #18202c;
+      --cole-gold: #FFB612;
+      --cole-text: #e2e8f0;
+
+      --amy-bg: #0a0412;
+      --amy-card: #140824;
+      --amy-box: #1e0d36;
+      --amy-purple: #d946ef;
+      --amy-pink: #f0abfc;
+      --amy-text: #f3e8ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #06080d;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(255, 182, 18, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(217, 70, 239, 0.09) 0%, transparent 40%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      padding: 20px 14px 130px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      width: 100%;
+      max-width: 1100px;
+      background: linear-gradient(135deg, rgba(18, 24, 33, 0.95), rgba(20, 8, 36, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #FFB612, #ffffff, #d946ef);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .uptime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 182, 18, 0.35);
+      padding: 7px 16px;
+      border-radius: 25px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+
+    .uptime-clock {
+      font-weight: 800;
+      color: #FFB612;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* View Switcher Bar */
+    .hub-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      background: #111622;
+      padding: 7px 12px;
+      border-radius: 30px;
+      border: 1px solid #262f40;
+      flex-wrap: wrap;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .hub-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .hub-btn.active {
+      background: #262f40;
+      color: #ffffff;
+    }
+
+    .hub-btn.cole-tab.active {
+      background: #FFB612;
+      color: #0b1016;
+    }
+
+    .hub-btn.amy-tab.active {
+      background: #d946ef;
+      color: #0a0412;
+    }
+
+    /* Dual Profile Grid */
+    .profiles-grid {
+      display: flex;
+      gap: 24px;
+      width: 100%;
+      max-width: 1100px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .profile-col {
+      flex: 1;
+      min-width: 310px;
+      max-width: 530px;
+    }
+
+    /* ColeCarter Card */
+    .cole-card {
+      background-color: var(--cole-card);
+      background-image: 
+        linear-gradient(rgba(255, 182, 18, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 182, 18, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      border: 1px solid var(--cole-gold);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 0 28px rgba(255, 182, 18, 0.14);
+      color: var(--cole-text);
+    }
+
+    /* AmyCarter1 Card */
+    .amy-card {
+      background-color: var(--amy-card);
+      background-image: radial-gradient(circle at 50% 0%, rgba(217, 70, 239, 0.16) 0%, transparent 65%);
+      border: 1px solid var(--amy-purple);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 0 28px rgba(217, 70, 239, 0.18);
+      color: var(--amy-text);
+    }
+
+    .card-top {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .emblem-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .name-heading {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      margin-bottom: 6px;
+    }
+
+    .cole-card .name-heading { color: #ffffff; text-shadow: 0 0 12px rgba(255, 182, 18, 0.75); }
+    .amy-card .name-heading { color: #ffffff; text-shadow: 0 0 12px rgba(217, 70, 239, 0.85); }
+
+    .copy-handle {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: transform 0.15s ease;
+    }
+
+    .copy-handle:active { transform: scale(0.95); }
+    .cole-card .copy-handle { background: rgba(255, 182, 18, 0.15); border: 1px solid var(--cole-gold); color: var(--cole-gold); }
+    .amy-card .copy-handle { background: rgba(217, 70, 239, 0.15); border: 1px solid var(--amy-purple); color: var(--amy-pink); }
+
+    .tagline {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .cole-card .tagline { color: var(--cole-gold); }
+    .amy-card .tagline { color: var(--amy-pink); }
+
+    .line-sep {
+      height: 1px;
+      margin: 10px 0;
+    }
+
+    .cole-card .line-sep { background: linear-gradient(90deg, transparent, var(--cole-gold), transparent); }
+    .amy-card .line-sep { background: linear-gradient(90deg, transparent, var(--amy-purple), transparent); }
+
+    .bio-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    /* Interactive Mood Selector */
+    .mood-bar {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .mood-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.3);
+      color: #cbd5e1;
+    }
+
+    .cole-card .mood-chip.selected { background: var(--cole-gold); color: #0b1016; border-color: var(--cole-gold); }
+    .amy-card .mood-chip.selected { background: var(--amy-purple); color: #ffffff; border-color: var(--amy-purple); }
+
+    /* Inner Module Boxes */
+    .inner-box {
+      border-radius: 10px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .cole-card .inner-box { background: var(--cole-box); border: 1px solid rgba(255, 182, 18, 0.55); }
+    .amy-card .inner-box { background: var(--amy-box); border: 1px solid rgba(217, 70, 239, 0.55); }
+
+    .box-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-align: center;
+      margin-bottom: 9px;
+    }
+
+    .cole-card .box-label { color: var(--cole-gold); }
+    .amy-card .box-label { color: var(--amy-pink); }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .stat-item {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 8px 4px;
+      border-radius: 8px;
+    }
+
+    .stat-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .stat-key {
+      font-size: 10px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* 6-Photo Grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .photo-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .photo-thumb:hover { transform: scale(1.04); }
+    .cole-card .photo-thumb { border: 1px solid var(--cole-gold); background: #0b1016; }
+    .amy-card .photo-thumb { border: 1px solid var(--amy-purple); background: #0a0412; }
+
+    /* Links Row */
+    .links-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cole-card .link-btn { background: var(--cole-gold); color: #0b1016; }
+    .amy-card .link-btn { background: var(--amy-purple); color: #ffffff; }
+
+    /* Shared Couple Sections (Milestones + Guestbook) */
+    .shared-section {
+      width: 100%;
+      max-width: 1100px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .shared-card {
+      background: #111622;
+      border: 1px solid #262f40;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .shared-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timeline-item {
+      border-left: 2px solid #FFB612;
+      padding-left: 12px;
+      margin-bottom: 12px;
+    }
+
+    .timeline-item.amy-accent { border-left-color: #d946ef; }
+
+    .tl-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFB612;
+    }
+
+    .timeline-item.amy-accent .tl-date { color: #f0abfc; }
+
+    .tl-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    /* Guestbook Form */
+    .gb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gb-input {
+      background: #090d16;
+      border: 1px solid #2d3748;
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: #ffffff;
+      font-size: 13px;
+      width: 100%;
+    }
+
+    .gb-submit {
+      background: linear-gradient(90deg, #FFB612, #d946ef);
+      border: none;
+      border-radius: 8px;
+      padding: 9px;
+      color: #06080d;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .gb-list {
+      max-height: 170px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gb-entry {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
+    .gb-author {
+      font-weight: 700;
+      color: #FFB612;
+      margin-bottom: 2px;
+    }
+
+    /* Sticky Multi-Station Radio Bar */
+    .radio-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(9, 13, 22, 0.96);
+      border-top: 1px solid #262f40;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 100;
+      box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.75);
+    }
+
+    .station-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .station-btn {
+      background: #18202c;
+      border: 1px solid #2d3748;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .station-btn.active {
+      background: #FFB612;
+      color: #0b1016;
+      border-color: #FFB612;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    audio {
+      height: 30px;
+      max-width: 260px;
+      accent-color: #FFB612;
+    }
+
+    /* Toast & Modal */
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: #18202c;
+      border: 1px solid #FFB612;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 1000;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal img {
+      max-width: 92%;
+      max-height: 88vh;
+      border-radius: 10px;
+      border: 2px solid #FFB612;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toastBox">Copied!</div>
+
+  <!-- Top Couple Hero Banner -->
+  <header class="hero-banner">
+    <h1 class="hero-title">COLECARTER &hearts; AMYCARTER1</h1>
+    <div class="hero-sub">OFFICIAL IMVU COUPLE HUB &bull; PRIVATE CIRCLE</div>
+    <div class="uptime-pill">
+      <span>Locked In Together:</span>
+      <span class="uptime-clock" id="uptimeClock">0d 0h 0m 0s</span>
+    </div>
+  </header>
+
+  <!-- Navigation Switcher -->
+  <nav class="hub-nav">
+    <button class="hub-btn active" onclick="setView('both', this)">Together</button>
+    <button class="hub-btn cole-tab" onclick="setView('cole', this)">ColeCarter</button>
+    <button class="hub-btn amy-tab" onclick="setView('amy', this)">AmyCarter1</button>
+  </nav>
+
+  <!-- Dual Profile Cards -->
+  <main class="profiles-grid">
+
+    <!-- COLE CARTER -->
+    <section class="profile-col" id="coleCol">
+      <div class="cole-card">
+        <div class="card-top">
+          <!-- Custom Steelers 3-Diamond Crest SVG -->
+          <div class="emblem-wrap">
+            <svg viewBox="0 0 100 100" width="64" height="64">
+              <circle cx="50" cy="50" r="46" fill="#101820" stroke="#FFB612" stroke-width="4"/>
+              <path d="M50 16 Q56 32 72 34 Q56 36 50 52 Q44 36 28 34 Q44 32 50 16 Z" fill="#FFB612"/>
+              <path d="M68 44 Q74 58 88 60 Q74 62 68 76 Q62 62 48 60 Q62 58 68 44 Z" fill="#C60C30"/>
+              <path d="M36 54 Q42 68 56 70 Q42 72 36 86 Q30 72 16 70 Q30 68 36 54 Z" fill="#00539B"/>
+            </svg>
+          </div>
+          <h2 class="name-heading">COLE CARTER</h2>
+          <div class="copy-handle" onclick="copyText('ColeCarter')">Tap to copy: @ColeCarter</div>
+          <div class="tagline">VIP &bull; Taken &bull; Steelers Nation</div>
+          <div class="line-sep"></div>
+        </div>
+
+        <p class="bio-text">
+          Taken and keeping my circle small. Just here to vibe with my girl, check out rooms, rep Black &amp; Gold, and listen to good music.
+        </p>
+
+        <!-- Interactive Mood Selector -->
+        <div class="mood-bar" id="coleMoods">
+          <span class="mood-chip selected" onclick="pickMood('coleMoods', this)">Locked In</span>
+          <span class="mood-chip" onclick="pickMood('coleMoods', this)">In Rooms</span>
+          <span class="mood-chip" onclick="pickMood('coleMoods', this)">Game Day</span>
+          <span class="mood-chip" onclick="pickMood('coleMoods', this)">AFK</span>
+        </div>
+
+        <!-- Stats -->
+        <div class="inner-box">
+          <div class="box-label">Profile Specs</div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-val">TAKEN</div>
+              <div class="stat-key">Status</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">STEELERS</div>
+              <div class="stat-key">Squad</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">VIP</div>
+              <div class="stat-key">Tier</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Relationship -->
+        <div class="inner-box">
+          <div class="box-label">Special Someone</div>
+          <p style="font-size: 13px; text-align: center;">
+            Committed &amp; completely taken by <a href="https://www.imvu.com/catalog/web_mypage.php?user=AmyCarter1" target="_blank" style="color: #FFB612; font-weight: 700;">AmyCarter1</a>. Low key living our best life together.
+          </p>
+        </div>
+
+        <!-- 6-Photo Gallery -->
+        <div class="inner-box">
+          <div class="box-label">Featured Snapshots</div>
+          <div class="photo-grid">
+            <img class="photo-thumb" src="https://placehold.co/250x250/101820/FFB612?text=Cole+1" onclick="openImg(this.src)" alt="Cole 1">
+            <img class="photo-thumb" src="https://placehold.co/250x250/101820/FFB612?text=Cole+2" onclick="openImg(this.src)" alt="Cole 2">
+            <img class="photo-thumb" src="https://placehold.co/250x250/101820/FFB612?text=Cole+3" onclick="openImg(this.src)" alt="Cole 3">
+            <img class="photo-thumb" src="https://placehold.co/250x250/101820/FFB612?text=Cole+4" onclick="openImg(this.src)" alt="Cole 4">
+            <img class="photo-thumb" src="https://placehold.co/250x250/101820/FFB612?text=Cole+5" onclick="openImg(this.src)" alt="Cole 5">
+            <img class="photo-thumb" src="https://placehold.co/250x250/101820/FFB612?text=Cole+6" onclick="openImg(this.src)" alt="Cole 6">
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="inner-box" style="margin-bottom: 0;">
+          <div class="box-label">Quick Links</div>
+          <div class="links-row">
+            <a href="https://www.imvu.com/shop/" target="_blank" class="link-btn">Catalog</a>
+            <a href="https://www.imvu.com/catalog/web_index.php" target="_blank" class="link-btn">Rooms</a>
+            <a href="https://www.steelers.com/" target="_blank" class="link-btn">Steelers</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AMY CARTER -->
+    <section class="profile-col" id="amyCol">
+      <div class="amy-card">
+        <div class="card-top">
+          <!-- Custom Neon Butterfly SVG -->
+          <div class="emblem-wrap">
+            <svg viewBox="0 0 100 100" width="64" height="64">
+              <circle cx="50" cy="50" r="46" fill="#0a0412" stroke="#d946ef" stroke-width="3"/>
+              <path d="M50 32 C36 16, 14 26, 26 48 C16 62, 34 76, 50 58 C66 76, 84 62, 74 48 C86 26, 64 16, 50 32 Z" fill="rgba(217, 70, 239, 0.35)" stroke="#f0abfc" stroke-width="2.5"/>
+              <line x1="50" y1="24" x2="50" y2="74" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 class="name-heading">AMY CARTER</h2>
+          <div class="copy-handle" onclick="copyText('AmyCarter1')">Tap to copy: @AmyCarter1</div>
+          <div class="tagline">Taken &bull; Butterfly Vibe &bull; Low Key</div>
+          <div class="line-sep"></div>
+        </div>
+
+        <p class="bio-text">
+          Taken &amp; keeping my circle small. Just here to vibe with my guy, check out rooms, and listen to good music.
+        </p>
+
+        <!-- Interactive Mood Selector -->
+        <div class="mood-bar" id="amyMoods">
+          <span class="mood-chip selected" onclick="pickMood('amyMoods', this)">Vibe Mode</span>
+          <span class="mood-chip" onclick="pickMood('amyMoods', this)">Shopping</span>
+          <span class="mood-chip" onclick="pickMood('amyMoods', this)">With Cole</span>
+          <span class="mood-chip" onclick="pickMood('amyMoods', this)">Chilling</span>
+        </div>
+
+        <!-- Stats -->
+        <div class="inner-box">
+          <div class="box-label">Profile Specs</div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-val">TAKEN</div>
+              <div class="stat-key">Status</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">PURPLE</div>
+              <div class="stat-key">Aesthetic</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val">PRIVATE</div>
+              <div class="stat-key">Circle</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Relationship -->
+        <div class="inner-box">
+          <div class="box-label">Special Someone</div>
+          <p style="font-size: 13px; text-align: center;">
+            Committed &amp; completely taken by <a href="https://www.imvu.com/catalog/web_mypage.php?user=ColeCarter" target="_blank" style="color: #f0abfc; font-weight: 700;">ColeCarter</a>. Low key living our best life together.
+          </p>
+        </div>
+
+        <!-- 6-Photo Gallery -->
+        <div class="inner-box">
+          <div class="box-label">Featured Snapshots</div>
+          <div class="photo-grid">
+            <img class="photo-thumb" src="https://placehold.co/250x250/0a0412/f0abfc?text=Amy+1" onclick="openImg(this.src)" alt="Amy 1">
+            <img class="photo-thumb" src="https://placehold.co/250x250/0a0412/f0abfc?text=Amy+2" onclick="openImg(this.src)" alt="Amy 2">
+            <img class="photo-thumb" src="https://placehold.co/250x250/0a0412/f0abfc?text=Amy+3" onclick="openImg(this.src)" alt="Amy 3">
+            <img class="photo-thumb" src="https://placehold.co/250x250/0a0412/f0abfc?text=Amy+4" onclick="openImg(this.src)" alt="Amy 4">
+            <img class="photo-thumb" src="https://placehold.co/250x250/0a0412/f0abfc?text=Amy+5" onclick="openImg(this.src)" alt="Amy 5">
+            <img class="photo-thumb" src="https://placehold.co/250x250/0a0412/f0abfc?text=Amy+6" onclick="openImg(this.src)" alt="Amy 6">
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="inner-box" style="margin-bottom: 0;">
+          <div class="box-label">Quick Links</div>
+          <div class="links-row">
+            <a href="https://www.imvu.com/shop/" target="_blank" class="link-btn">Catalog</a>
+            <a href="https://www.imvu.com/catalog/web_index.php" target="_blank" class="link-btn">Rooms</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Couple Milestones & Guestbook -->
+  <section class="shared-section">
+    <!-- Couple Timeline -->
+    <div class="shared-card">
+      <div class="shared-title">Our IMVU Timeline &amp; Rules</div>
+      <div class="timeline-item">
+        <div class="tl-date">CHAPTER 01 &bull; LOCKED IN</div>
+        <div class="tl-desc">Official on IMVU. Keeping our circle small, drama-free, and loyal.</div>
+      </div>
+      <div class="timeline-item amy-accent">
+        <div class="tl-date">CHAPTER 02 &bull; MATCHING VIBES</div>
+        <div class="tl-desc">Black &amp; Gold meets Neon Purple Butterflies. Late-night room hopping &amp; chill beats.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="tl-date">HOUSE RULES</div>
+        <div class="tl-desc">Respect the relationship. No random drama. Good music and chill energy only.</div>
+      </div>
+    </div>
+
+    <!-- Interactive Vibe Wall / Guestbook -->
+    <div class="shared-card">
+      <div class="shared-title">Couple Vibe Wall</div>
+      <form class="gb-form" onsubmit="addNote(event)">
+        <input type="text" id="gbName" class="gb-input" placeholder="Your IMVU Name..." required maxlength="25">
+        <input type="text" id="gbText" class="gb-input" placeholder="Leave a shoutout for Cole & Amy..." required maxlength="100">
+        <button type="submit" class="gb-submit">Post Shoutout</button>
+      </form>
+      <div class="gb-list" id="gbList">
+        <div class="gb-entry">
+          <div class="gb-author">@ColeCarter</div>
+          <div>Welcome to our official IMVU hub. Stay chill.</div>
+        </div>
+        <div class="gb-entry">
+          <div class="gb-author" style="color: #f0abfc;">@AmyCarter1</div>
+          <div>Love you babe! Glad you set this up for us.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Station Radio Bar -->
+  <footer class="radio-bar">
+    <div class="station-pills">
+      <button class="station-btn active" onclick="changeStation('https://streams.fluxfm.de/Chillhop/mp3-128/', this)">Chillhop</button>
+      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/lounge/mp3-128/', this)">Lounge</button>
+      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/jazzradio/mp3-128/', this)">Late Night Jazz</button>
+    </div>
+    <div class="player-row">
+      <audio id="hubAudio" controls preload="none">
+        <source id="audioSrc" src="https://streams.fluxfm.de/Chillhop/mp3-128/" type="audio/mpeg">
+      </audio>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Image Modal -->
+  <div class="modal" id="imgModal" onclick="closeImg()">
+    <img id="modalTarget" src="" alt="Full View">
+  </div>
+
+  <script>
+    // View Switcher
+    function setView(mode, btn) {
+      const cole = document.getElementById('coleCol');
+      const amy = document.getElementById('amyCol');
+      document.querySelectorAll('.hub-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (mode === 'both') {
+        cole.style.display = 'block';
+        amy.style.display = 'block';
+      } else if (mode === 'cole') {
+        cole.style.display = 'block';
+        amy.style.display = 'none';
+      } else if (mode === 'amy') {
+        cole.style.display = 'none';
+        amy.style.display = 'block';
+      }
+    }
+
+    // Mood Selector
+    function pickMood(groupId, chip) {
+      const group = document.getElementById(groupId);
+      group.querySelectorAll('.mood-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+      showToast('Status updated: ' + chip.textContent);
+    }
+
+    // Copy Handle
+    function copyText(handle) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(handle);
+      }
+      showToast('Copied ' + handle + ' to clipboard!');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBox');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // Live Relationship Uptime Counter
+    const sinceDate = new Date('2026-12-01T00:00:00');
+    function tickClock() {
+      const now = new Date();
+      const diff = Math.max(0, now - sinceDate);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('uptimeClock').textContent = d + 'd ' + h + 'h ' + m + 'm ' + s + 's';
+    }
+    setInterval(tickClock, 1000);
+    tickClock();
+
+    // Multi-Station Radio Switcher
+    function changeStation(url, btn) {
+      document.querySelectorAll('.station-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const audio = document.getElementById('hubAudio');
+      const src = document.getElementById('audioSrc');
+      src.src = url;
+      audio.load();
+      audio.play().catch(() => {});
+      showToast('Tuned to ' + btn.textContent);
+    }
+
+    // Guestbook Shoutout
+    function addNote(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('gbName');
+      const textInput = document.getElementById('gbText');
+      const list = document.getElementById('gbList');
+
+      const entry = document.createElement('div');
+      entry.className = 'gb-entry';
+
+      const author = document.createElement('div');
+      author.className = 'gb-author';
+      author.textContent = '@' + nameInput.value.replace(/^@/, '');
+
+      const body = document.createElement('div');
+      body.textContent = textInput.value;
+
+      entry.appendChild(author);
+      entry.appendChild(body);
+      list.prepend(entry);
+
+      nameInput.value = '';
+      textInput.value = '';
+      showToast('Shoutout posted to Vibe Wall!');
+    }
+
+    // Image Lightbox
+    function openImg(url) {
+      document.getElementById('modalTarget').src = url;
+      document.getElementById('imgModal').style.display = 'flex';
+    }
+    function closeImg() {
+      document.getElementById('imgModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
