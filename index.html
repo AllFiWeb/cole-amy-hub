@@ -34,7 +34,7 @@
       color: #ffffff;
       font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      padding: 20px 14px 130px 14px;
+      padding: 20px 14px 140px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -235,7 +235,7 @@
       margin-bottom: 14px;
     }
 
-    /* Interactive Mood Selector */
+    /* Mood Selector */
     .mood-bar {
       display: flex;
       justify-content: center;
@@ -258,7 +258,7 @@
     .cole-card .mood-chip.selected { background: var(--cole-gold); color: #0b1016; border-color: var(--cole-gold); }
     .amy-card .mood-chip.selected { background: var(--amy-purple); color: #ffffff; border-color: var(--amy-purple); }
 
-    /* Inner Module Boxes */
+    /* Inner Boxes */
     .inner-box {
       border-radius: 10px;
       padding: 13px;
@@ -280,7 +280,6 @@
     .cole-card .box-label { color: var(--cole-gold); }
     .amy-card .box-label { color: var(--amy-pink); }
 
-    /* Stats Row */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -307,7 +306,7 @@
       margin-top: 2px;
     }
 
-    /* 6-Photo Grid */
+    /* Photo Grid */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -327,7 +326,6 @@
     .cole-card .photo-thumb { border: 1px solid var(--cole-gold); background: #0b1016; }
     .amy-card .photo-thumb { border: 1px solid var(--amy-purple); background: #0a0412; }
 
-    /* Links Row */
     .links-row {
       display: flex;
       justify-content: center;
@@ -347,7 +345,7 @@
     .cole-card .link-btn { background: var(--cole-gold); color: #0b1016; }
     .amy-card .link-btn { background: var(--amy-purple); color: #ffffff; }
 
-    /* Shared Couple Sections (Milestones + Guestbook) */
+    /* Shared Sections */
     .shared-section {
       width: 100%;
       max-width: 1100px;
@@ -370,9 +368,6 @@
       text-transform: uppercase;
       color: #ffffff;
       margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .timeline-item {
@@ -397,7 +392,6 @@
       margin-top: 2px;
     }
 
-    /* Guestbook Form */
     .gb-form {
       display: flex;
       flex-direction: column;
@@ -448,13 +442,13 @@
       margin-bottom: 2px;
     }
 
-    /* Sticky Multi-Station Radio Bar */
+    /* Expanded Radio Bar */
     .radio-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       width: 100%;
-      background: rgba(9, 13, 22, 0.96);
+      background: rgba(9, 13, 22, 0.97);
       border-top: 1px solid #262f40;
       padding: 10px 14px;
       display: flex;
@@ -462,7 +456,7 @@
       align-items: center;
       gap: 8px;
       z-index: 100;
-      box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.8);
     }
 
     .station-pills {
@@ -478,9 +472,10 @@
       color: #cbd5e1;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 14px;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
     .station-btn.active {
@@ -492,12 +487,12 @@
     .player-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     audio {
-      height: 30px;
-      max-width: 260px;
+      height: 32px;
+      max-width: 280px;
       accent-color: #FFB612;
     }
 
@@ -544,7 +539,7 @@
 
   <div class="toast" id="toastBox">Copied!</div>
 
-  <!-- Top Couple Hero Banner -->
+  <!-- Hero Banner -->
   <header class="hero-banner">
     <h1 class="hero-title">COLECARTER &hearts; AMYCARTER1</h1>
     <div class="hero-sub">OFFICIAL IMVU COUPLE HUB &bull; PRIVATE CIRCLE</div>
@@ -568,7 +563,6 @@
     <section class="profile-col" id="coleCol">
       <div class="cole-card">
         <div class="card-top">
-          <!-- Custom Steelers 3-Diamond Crest SVG -->
           <div class="emblem-wrap">
             <svg viewBox="0 0 100 100" width="64" height="64">
               <circle cx="50" cy="50" r="46" fill="#101820" stroke="#FFB612" stroke-width="4"/>
@@ -587,7 +581,6 @@
           Taken and keeping my circle small. Just here to vibe with my girl, check out rooms, rep Black &amp; Gold, and listen to good music.
         </p>
 
-        <!-- Interactive Mood Selector -->
         <div class="mood-bar" id="coleMoods">
           <span class="mood-chip selected" onclick="pickMood('coleMoods', this)">Locked In</span>
           <span class="mood-chip" onclick="pickMood('coleMoods', this)">In Rooms</span>
@@ -595,26 +588,15 @@
           <span class="mood-chip" onclick="pickMood('coleMoods', this)">AFK</span>
         </div>
 
-        <!-- Stats -->
         <div class="inner-box">
           <div class="box-label">Profile Specs</div>
           <div class="stats-row">
-            <div class="stat-item">
-              <div class="stat-val">TAKEN</div>
-              <div class="stat-key">Status</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-val">STEELERS</div>
-              <div class="stat-key">Squad</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-val">VIP</div>
-              <div class="stat-key">Tier</div>
-            </div>
+            <div class="stat-item"><div class="stat-val">TAKEN</div><div class="stat-key">Status</div></div>
+            <div class="stat-item"><div class="stat-val">STEELERS</div><div class="stat-key">Squad</div></div>
+            <div class="stat-item"><div class="stat-val">VIP</div><div class="stat-key">Tier</div></div>
           </div>
         </div>
 
-        <!-- Relationship -->
         <div class="inner-box">
           <div class="box-label">Special Someone</div>
           <p style="font-size: 13px; text-align: center;">
@@ -622,11 +604,10 @@
           </p>
         </div>
 
-        <!-- 6-Photo Gallery -->
         <div class="inner-box">
           <div class="box-label">Featured Snapshots</div>
           <div class="photo-grid">
-            <img class="photo-thumb" src="https://www.pngmart.com/files/23/Pittsburgh-Steelers-Logo-PNG-HD.png" alt="Cole 1" onclick="openImg(this.src)">
+            <img class="photo-thumb" src="https://www.pngmart.com/files/23/Pittsburgh-Steelers-Logo-PNG-HD.png" onclick="openImg(this.src)" alt="Cole 1">
             <img class="photo-thumb" src="https://placehold.co/250x250/101820/FFB612?text=Cole+2" onclick="openImg(this.src)" alt="Cole 2">
             <img class="photo-thumb" src="https://placehold.co/250x250/101820/FFB612?text=Cole+3" onclick="openImg(this.src)" alt="Cole 3">
             <img class="photo-thumb" src="https://placehold.co/250x250/101820/FFB612?text=Cole+4" onclick="openImg(this.src)" alt="Cole 4">
@@ -635,7 +616,6 @@
           </div>
         </div>
 
-        <!-- Quick Links -->
         <div class="inner-box" style="margin-bottom: 0;">
           <div class="box-label">Quick Links</div>
           <div class="links-row">
@@ -651,7 +631,6 @@
     <section class="profile-col" id="amyCol">
       <div class="amy-card">
         <div class="card-top">
-          <!-- Custom Neon Butterfly SVG -->
           <div class="emblem-wrap">
             <svg viewBox="0 0 100 100" width="64" height="64">
               <circle cx="50" cy="50" r="46" fill="#0a0412" stroke="#d946ef" stroke-width="3"/>
@@ -669,7 +648,6 @@
           Taken &amp; keeping my circle small. Just here to vibe with my guy, check out rooms, and listen to good music.
         </p>
 
-        <!-- Interactive Mood Selector -->
         <div class="mood-bar" id="amyMoods">
           <span class="mood-chip selected" onclick="pickMood('amyMoods', this)">Vibe Mode</span>
           <span class="mood-chip" onclick="pickMood('amyMoods', this)">Shopping</span>
@@ -677,26 +655,15 @@
           <span class="mood-chip" onclick="pickMood('amyMoods', this)">Chilling</span>
         </div>
 
-        <!-- Stats -->
         <div class="inner-box">
           <div class="box-label">Profile Specs</div>
           <div class="stats-row">
-            <div class="stat-item">
-              <div class="stat-val">TAKEN</div>
-              <div class="stat-key">Status</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-val">PURPLE</div>
-              <div class="stat-key">Aesthetic</div>
-            </div>
-            <div class="stat-item">
-              <div class="stat-val">PRIVATE</div>
-              <div class="stat-key">Circle</div>
-            </div>
+            <div class="stat-item"><div class="stat-val">TAKEN</div><div class="stat-key">Status</div></div>
+            <div class="stat-item"><div class="stat-val">PURPLE</div><div class="stat-key">Aesthetic</div></div>
+            <div class="stat-item"><div class="stat-val">PRIVATE</div><div class="stat-key">Circle</div></div>
           </div>
         </div>
 
-        <!-- Relationship -->
         <div class="inner-box">
           <div class="box-label">Special Someone</div>
           <p style="font-size: 13px; text-align: center;">
@@ -704,7 +671,6 @@
           </p>
         </div>
 
-        <!-- 6-Photo Gallery -->
         <div class="inner-box">
           <div class="box-label">Featured Snapshots</div>
           <div class="photo-grid">
@@ -717,7 +683,6 @@
           </div>
         </div>
 
-        <!-- Quick Links -->
         <div class="inner-box" style="margin-bottom: 0;">
           <div class="box-label">Quick Links</div>
           <div class="links-row">
@@ -730,9 +695,8 @@
 
   </main>
 
-  <!-- Shared Couple Milestones & Guestbook -->
+  <!-- Shared Section -->
   <section class="shared-section">
-    <!-- Couple Timeline -->
     <div class="shared-card">
       <div class="shared-title">Our IMVU Timeline &amp; Rules</div>
       <div class="timeline-item">
@@ -749,7 +713,6 @@
       </div>
     </div>
 
-    <!-- Interactive Vibe Wall / Guestbook -->
     <div class="shared-card">
       <div class="shared-title">Couple Vibe Wall</div>
       <form class="gb-form" onsubmit="addNote(event)">
@@ -770,12 +733,14 @@
     </div>
   </section>
 
-  <!-- Multi-Station Radio Bar -->
+  <!-- Expanded Multi-Station Music Bar -->
   <footer class="radio-bar">
     <div class="station-pills">
-      <button class="station-btn active" onclick="changeStation('https://streams.fluxfm.de/Chillhop/mp3-128/', this)">Chillhop</button>
-      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/lounge/mp3-128/', this)">Lounge</button>
-      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/jazzradio/mp3-128/', this)">Late Night Jazz</button>
+      <button class="station-btn active" onclick="changeStation('https://streams.fluxfm.de/Chillhop/mp3-128/', this)">Chillhop Beats</button>
+      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/lounge/mp3-128/', this)">Lounge / Chill</button>
+      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/jazzradio/mp3-128/', this)">Smooth Jazz</button>
+      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/synthwave/mp3-128/', this)">Synthwave</button>
+      <button class="station-btn" onclick="changeStation('https://icecast.omroep.nl/radio2-bb-mp3', this)">Country / Roots</button>
     </div>
     <div class="player-row">
       <audio id="hubAudio" controls preload="none">
@@ -784,13 +749,12 @@
     </div>
   </footer>
 
-  <!-- Fullscreen Image Modal -->
+  <!-- Modal -->
   <div class="modal" id="imgModal" onclick="closeImg()">
     <img id="modalTarget" src="" alt="Full View">
   </div>
 
   <script>
-    // View Switcher
     function setView(mode, btn) {
       const cole = document.getElementById('coleCol');
       const amy = document.getElementById('amyCol');
@@ -809,7 +773,6 @@
       }
     }
 
-    // Mood Selector
     function pickMood(groupId, chip) {
       const group = document.getElementById(groupId);
       group.querySelectorAll('.mood-chip').forEach(c => c.classList.remove('selected'));
@@ -817,7 +780,6 @@
       showToast('Status updated: ' + chip.textContent);
     }
 
-    // Copy Handle
     function copyText(handle) {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(handle);
@@ -832,7 +794,6 @@
       setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // Live Relationship Uptime Counter
     const sinceDate = new Date('2026-12-01T00:00:00');
     function tickClock() {
       const now = new Date();
@@ -846,7 +807,6 @@
     setInterval(tickClock, 1000);
     tickClock();
 
-    // Multi-Station Radio Switcher
     function changeStation(url, btn) {
       document.querySelectorAll('.station-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -858,7 +818,6 @@
       showToast('Tuned to ' + btn.textContent);
     }
 
-    // Guestbook Shoutout
     function addNote(e) {
       e.preventDefault();
       const nameInput = document.getElementById('gbName');
@@ -884,7 +843,6 @@
       showToast('Shoutout posted to Vibe Wall!');
     }
 
-    // Image Lightbox
     function openImg(url) {
       document.getElementById('modalTarget').src = url;
       document.getElementById('imgModal').style.display = 'flex';
