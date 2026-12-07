@@ -442,7 +442,7 @@
       margin-bottom: 2px;
     }
 
-    /* Expanded Radio Bar */
+    /* Radio Bar */
     .radio-bar {
       position: fixed;
       bottom: 0;
@@ -733,18 +733,18 @@
     </div>
   </section>
 
-  <!-- Expanded Multi-Station Music Bar -->
+  <!-- Texas Radio Bar -->
   <footer class="radio-bar">
     <div class="station-pills">
-      <button class="station-btn active" onclick="changeStation('https://streams.fluxfm.de/Chillhop/mp3-128/', this)">Chillhop Beats</button>
-      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/lounge/mp3-128/', this)">Lounge / Chill</button>
-      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/jazzradio/mp3-128/', this)">Smooth Jazz</button>
-      <button class="station-btn" onclick="changeStation('https://streams.fluxfm.de/synthwave/mp3-128/', this)">Synthwave</button>
-      <button class="station-btn" onclick="changeStation('https://icecast.omroep.nl/radio2-bb-mp3', this)">Country / Roots</button>
+      <button class="station-btn active" onclick="changeStation('https://streams.kut.org/4428_192.mp3?aw_0_1st.playerid=kutx-free', this)">Austin Indie (KUTX)</button>
+      <button class="station-btn" onclick="changeStation('https://streams.kut.org/4430_192.mp3?aw_0_1st.playerid=tmx-free', this)">Texas Music (KUTX HD3)</button>
+      <button class="station-btn" onclick="changeStation('https://radio.radiofreetexas.org/listen/rft/radio.mp3', this)">Texas Red Dirt</button>
+      <button class="station-btn" onclick="changeStation('https://radio.radiofreetexas.org/listen/rft_allrequest/radio.mp3', this)">Texas All-Request</button>
     </div>
+    
     <div class="player-row">
       <audio id="hubAudio" controls preload="none">
-        <source id="audioSrc" src="https://streams.fluxfm.de/Chillhop/mp3-128/" type="audio/mpeg">
+        <source id="audioSrc" src="https://streams.kut.org/4428_192.mp3?aw_0_1st.playerid=kutx-free" type="audio/mpeg">
       </audio>
     </div>
   </footer>
